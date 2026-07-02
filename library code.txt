@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Public Library</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+  }
+  header {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+  }
+  nav {
+    background-color: #34495e;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: #fff;
+    padding: 14px 20px;
+    text-decoration: none;
+  }
+  nav a:hover {
+    background-color: #1abc9c;
+  }
+  section {
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+  footer {
+    background-color: #2c3e50;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+  }
+  .category {
+    display: none;
+  }
+  .category.active {
+    display: block;
+  }
+  .books {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .book {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 10px;
+    width: calc(33% - 40px);
+    box-sizing: border-box;
+    cursor: pointer;
+  }
+  /* Style for reading/about us section */
+  #home {
+    background-color: #e8f0f2;
+  }
+  /* Form styles for adding books */
+  #addBookForm {
+    margin-top: 20px;
+  }
+  #addBookForm input, #addBookForm select {
+    padding: 8px;
+    margin: 5px 0;
+    width: 100%;
+  }
+  #addBookForm button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: #2c3e50;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+  }
+  #addBookForm button:hover {
+    background-color: #1abc9c;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Public Library</h1>
+  <p>Discover a world of books and knowledge!</p>
+</header>
+<nav>
+  <a href="#home" onclick="showSection('home')">Home</a>
+  <a href="#about" onclick="showSection('about')">About</a>
+  <a href="#catalog" onclick="showSection('catalog')">Catalog</a>
+  <a href="#categories" onclick="showSection('categories')">Categories</a>
+  <a href="#addBook" onclick="showSection('addBook')">Add Book</a>
+  <a href="#contact" onclick="showSection('contact')">Contact</a>
+</nav>
+
+<section id="home">
+  <h2>Welcome to the Public Library</h2>
+  <p>Reading opens new worlds! Our library offers a wide collection of books across various genres. Whether you're into action, comedy, romance, or horror, there's something for everyone.</p>
+  <p>Visit us and enjoy reading, learning, and community events. Happy reading!</p>
+</section>
+
+<section id="about" style="display:none;">
+  <h2>About Us</h2>
+  <p>The Public Library has been serving the community since 1950. We provide access to books, digital resources, and host events to promote literacy and community engagement. Our mission is to foster a love for reading and lifelong learning.</p>
+</section>
+
+<section id="catalog" style="display:none;">
+  <h2>Book Catalog</h2>
+  <div class="books" id="catalogBooks"></div>
+</section>
+
+<section id="categories" style="display:none;">
+  <h2>Book Categories</h2>
+  <button onclick="showCategory('action')">Action</button>
+  <button onclick="showCategory('comedy')">Comedy</button>
+  <button onclick="showCategory('romance')">Romance</button>
+  <button onclick="showCategory('horror')">Horror</button>
+
+  <div id="category-action" class="category">
+    <h3>Action Books</h3>
+    <div class="books" id="actionBooks"></div>
+  </div>
+  <div id="category-comedy" class="category">
+    <h3>Comedy Books</h3>
+    <div class="books" id="comedyBooks"></div>
+  </div>
+  <div id="category-romance" class="category">
+    <h3>Romance Books</h3>
+    <div class="books" id="romanceBooks"></div>
+  </div>
+  <div id="category-horror" class="category">
+    <h3>Horror Books</h3>
+    <div class="books" id="horrorBooks"></div>
+  </div>
+</section>
+
+<section id="addBook" style="display:none;">
+  <h2>Add a New Book</h2>
+  <form id="addBookForm" onsubmit="addBook(event)">
+    <label>Title:</label>
+    <input type="text" id="title" required />
+    <label>Author:</label>
+    <input type="text" id="author" required />
+    <label>Category:</label>
+    <select id="categorySelect" required>
+      <option value="action">Action</option>
+      <option value="comedy">Comedy</option>
+      <option value="romance">Romance</option>
+      <option value="horror">Horror</option>
+    </select>
+    <button type="submit">Add Book</button>
+  </form>
+</section>
+
+<section id="contact" style="display:none;">
+  <h2>Contact Us</h2>
+  <p>Address: 123 Library Lane, Townsville</p>
+  <p>Phone: (555) 123-4567</p>
+  <p>Email: info@publiclibrary.com</p>
+  <h3>Contact Form</h3>
+  <form>
+    <label>Name:</label>
+    <input type="text" placeholder="Your Name" required />
+    <label>Email:</label>
+    <input type="email" placeholder="Your Email" required />
+    <label>Message:</label>
+    <textarea placeholder="Your message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2024 Public Library. All rights reserved.</p>
+</footer>
+
+<script>
+  // Demo books data
+  const books = [
+    { title: "The Avengers", author: "Marvel", category: "action" },
+    { title: "Mad Max", author: "George Miller", category: "action" },
+    { title: "Rush Hour", author: "Brett Ratner", category: "action" },
+    { title: "Funny Bones", author: "Jane Doe", category: "comedy" },
+    { title: "The Comedy of Errors", author: "William Shakespeare", category: "comedy" },
+    { title: "Laugh Out Loud", author: "John Smith", category: "comedy" },
+    { title: "Love in Paris", author: "Anne Green", category: "romance" },
+    { title: "Romantic Sunset", author: "Emily Rose", category: "romance" },
+    { title: "Love & Mystery", author: "Michael Lee", category: "romance" },
+    { title: "Haunted House", author: "Ghost Writer", category: "horror" },
+    { title: "Nightmare Alley", author: "William Lindsay Gresham", category: "horror" },
+    { title: "The Horror Show", author: "H. P. Lovecraft", category: "horror" },
+  ];
+
+  // Function to show a particular section
+  function showSection(sectionId) {
+    document.querySelectorAll('section').forEach(sec => sec.style.display = 'none');
+    document.getElementById(sectionId).style.display = 'block';
+    // Show default category when categories section is shown
+    if (sectionId === 'categories') {
+      showCategory('action');
+    }
+  }
+
+  // Function to display books in the catalog
+  function displayBooks() {
+    const container = document.getElementById('catalogBooks');
+    container.innerHTML = '';
+    books.forEach(book => {
+      const div = document.createElement('div');
+      div.className = 'book';
+      div.innerHTML = `<h4><a href="book-details.html?title=${encodeURIComponent(book.title)}" target="_blank">${book.title}</a></h4><p>Author: ${book.author}</p><p>Category: ${capitalizeFirstLetter(book.category)}</p>`;
+      container.appendChild(div);
+    });
+  }
+
+  // Helper to capitalize first letter
+  function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  }
+
+  // Show books in specific category
+  function showCategory(cat) {
+    // Hide all categories
+    document.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
+    // Show selected category
+    document.getElementById(`category-${cat}`).classList.add('active');
+
+    // Populate category books
+    ['action', 'comedy', 'romance', 'horror'].forEach(category => {
+      const container = document.getElementById(`${category}Books`);
+      container.innerHTML = '';
+      books.filter(b => b.category === category).forEach(book => {
+        const div = document.createElement('div');
+        div.className = 'book';
+        div.innerHTML = `<h4><a href="book-details.html?title=${encodeURIComponent(book.title)}" target="_blank">${book.title}</a></h4><p>Author: ${book.author}</p>`;
+        container.appendChild(div);
+      });
+    });
+  }
+
+  // Handle adding new books
+  function addBook(event) {
+    event.preventDefault();
+    const title = document.getElementById('title').value;
+    const author = document.getElementById('author').value;
+    const category = document.getElementById('categorySelect').value;
+
+    books.push({ title, author, category });
+    alert('Book added successfully!');
+    document.getElementById('addBookForm').reset();
+    showCategory(category); // Show the category with new book
+  }
+
+  // Initialize by displaying the catalog
+  window.onload = () => {
+    showSection('home');
+    displayBooks();
+  };
+</script>
+</body>
+</html>
